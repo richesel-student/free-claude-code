@@ -8,7 +8,12 @@ Uses tree-based queuing for message ordering.
 
 import asyncio
 
-from loguru import logger
+#from loguru import logger
+try:
+    from loguru import logger
+except ImportError:
+    import logging
+    logger = logging.getLogger(__name__)
 
 from core.anthropic import format_user_error_preview, get_user_facing_error_message
 from core.trace import trace_event

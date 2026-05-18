@@ -384,6 +384,10 @@ class AnthropicMessagesTransport(BaseProvider):
                 response = await self._global_rate_limiter.execute_with_retry(
                     _validated_stream_send
                 )
+                print("=" * 80)
+                print("STATUS:", response.status_code)
+                print("HEADERS:", dict(response.headers))
+                print("=" * 80)
 
                 chunk_count = 0
                 chunk_bytes = 0
@@ -393,6 +397,10 @@ class AnthropicMessagesTransport(BaseProvider):
                     state=state,
                     thinking_enabled=thinking_enabled,
                 ):
+                    print("=" * 80)
+                    print("RAW CHUNK:")
+                    print(chunk)
+                    print("=" * 80)
                     chunk_count += 1
                     chunk_bytes += len(chunk.encode("utf-8", errors="replace"))
                     sent_any_event = True

@@ -6,8 +6,13 @@ Claude Code-like transcript in messaging UIs.
 
 from typing import Any
 
-from loguru import logger
-
+#from loguru import logger
+try:
+    from loguru import logger
+except ImportError:
+    import logging
+    logger = logging.getLogger(__name__)
+    
 
 def parse_cli_event(event: Any, *, log_raw_cli: bool = False) -> list[dict]:
     """
